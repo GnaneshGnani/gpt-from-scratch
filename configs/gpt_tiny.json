@@ -1,0 +1,32 @@
+{
+  "model": {
+    "vocab_size": 30000,
+    "block_size": 256,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_embd": 256,
+    "dropout": 0.1
+  },
+  "training": {
+    "train_tokens_path": "data/tokens/fineweb_edu_train.bin",
+    "val_tokens_path": "data/tokens/fineweb_edu_val.bin",
+    "tokenizer_path": "artifacts/tokenizers/fineweb_edu_bpe_32k/tokenizer.json",
+    "batch_size": 16,
+    "gradient_accumulation_steps": 4,
+    "max_steps": 1000,
+    "learning_rate": 0.0003,
+    "min_lr": 0.00003,
+    "warmup_steps": 100,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "eval_interval": 100,
+    "eval_iters": 50,
+    "checkpoint_interval": 500,
+    "keep_last_checkpoints": 3,
+    "dtype": "bfloat16",
+    "compile": false,
+    "seed": 1337
+  }
+}

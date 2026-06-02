@@ -1,0 +1,6 @@
+input_path: data/processed/fineweb_edu/train.jsonl.gz
+output_path: artifacts/tokenizers/fineweb_edu_bpe_32k/tokenizer.json
+vocab_size: 30000
+min_frequency: 2
+max_docs: null
+report_path: artifacts/tokenizer_report.json

@@ -1,0 +1,11 @@
+dataset: HuggingFaceFW/fineweb-edu
+config: sample-10BT
+split: train
+max_docs: 2000000
+docs_per_shard: 100000
+output_dir: data/fineweb_edu_sample_10bt
+manifest_path: artifacts/data_download_manifest.json
+raw_dir: data/fineweb_edu_sample_10bt
+processed_dir: data/processed/fineweb_edu
+min_chars: 200
+val_percent: 1

@@ -1,0 +1,29 @@
+model:
+  vocab_size: 16000
+  block_size: 1024
+  n_layer: 12
+  n_head: 12
+  n_embd: 768
+  dropout: 0.1
+training:
+  train_tokens_path: data/tokens/fineweb_edu_bpe16k_train.bin
+  val_tokens_path: data/tokens/fineweb_edu_bpe16k_val.bin
+  tokenizer_path: artifacts/tokenizers/fineweb_edu_bpe_16k/tokenizer.json
+  run_dir: artifacts/scale_runs/medium_100m_8xa5000
+  batch_size: 6
+  gradient_accumulation_steps: 2
+  max_steps: 1000
+  learning_rate: 0.0006
+  min_lr: 0.00006
+  warmup_steps: 100
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  eval_interval: 200
+  eval_iters: 50
+  checkpoint_interval: 500
+  keep_last_checkpoints: 2
+  dtype: bfloat16
+  compile: false
+  seed: 1337

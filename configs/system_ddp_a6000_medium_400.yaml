@@ -1,0 +1,32 @@
+model:
+  vocab_size: 16000
+  block_size: 1024
+  n_layer: 12
+  n_head: 12
+  n_embd: 768
+  dropout: 0.0
+  position_embedding_type: learned
+  attention_backend: sdpa
+training:
+  train_tokens_path: data/tokens/fineweb_edu_bpe16k_train.bin
+  val_tokens_path: data/tokens/fineweb_edu_bpe16k_val.bin
+  tokenizer_path: artifacts/tokenizers/fineweb_edu_bpe_16k/tokenizer.json
+  run_dir: artifacts/systems/ddp_a6000_medium_400
+  batch_size: 2
+  gradient_accumulation_steps: 3
+  max_steps: 400
+  learning_rate: 0.0006
+  min_lr: 0.00006
+  warmup_steps: 50
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  eval_interval: 100
+  eval_iters: 25
+  checkpoint_interval: 200
+  keep_last_checkpoints: 2
+  dtype: bfloat16
+  compile: false
+  gpu_peak_tflops: 125.0
+  seed: 1337

@@ -1,0 +1,41 @@
+model:
+  vocab_size: 16000
+  block_size: 2048
+  n_layer: 24
+  n_head: 20
+  n_embd: 1280
+  dropout: 0.0
+  position_embedding_type: rope
+  attention_backend: sdpa
+  activation_checkpointing: true
+fsdp:
+  enabled: true
+  mixed_precision: true
+  sharding_strategy: full_shard
+  backward_prefetch: backward_pre
+training:
+  train_tokens_path: data/tokens/fineweb_edu_bpe16k_train.bin
+  val_tokens_path: data/tokens/fineweb_edu_bpe16k_val.bin
+  tokenizer_path: artifacts/tokenizers/fineweb_edu_bpe_16k/tokenizer.json
+  run_dir: artifacts/systems/fsdp_05b_a5000_block2048
+  batch_size: 1
+  gradient_accumulation_steps: 4
+  max_steps: 600
+  learning_rate: 0.00025
+  min_lr: 0.000025
+  warmup_steps: 60
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  eval_interval: 200
+  eval_iters: 20
+  checkpoint_interval: 300
+  keep_last_checkpoints: 1
+  save_optimizer_state: true
+  best_model_only: true
+  dtype: bfloat16
+  compile: false
+  gpu_peak_tflops: 85.0
+  log_interval: 25
+  seed: 1337
